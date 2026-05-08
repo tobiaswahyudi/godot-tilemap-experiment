@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dgcwu0nwueb73"]
+
+[ext_resource type="Script" uid="uid://dxa8o4t6mvkv7" path="res://scenes/ui/circular_progress.gd" id="1_ycv8w"]
+[ext_resource type="Texture2D" uid="uid://ct53ismvu63th" path="res://KenneyDesert/PNG/Interface/Tilemap/tilemap_packed.png" id="2_mu2qg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hgpjq"]
+atlas = ExtResource("2_mu2qg")
+region = Rect2(80, 64, 16, 16)
+
+[node name="CircularProgress" type="CenterContainer" unique_id=1536429794 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_ycv8w")
+radius = 14.0
+weight = 6.0
+sprite = NodePath("Sprite2D")
+current = 100.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1248352754]
+texture = SubResource("AtlasTexture_hgpjq")

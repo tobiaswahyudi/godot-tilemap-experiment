@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cokqdflgcu07n"]
+
+[ext_resource type="Script" uid="uid://cyfebauqmmf6h" path="res://scenes/ui/action_label.gd" id="1_0wgqq"]
+[ext_resource type="Texture2D" uid="uid://cvugaytpqx2ik" path="res://interface/kenney_input-prompts_1.5/Keyboard & Mouse/Vector/keyboard_space_icon.svg" id="2_4unfl"]
+[ext_resource type="FontFile" uid="uid://iv7g4qprv62l" path="res://font/Edu_SA_Hand/static/EduSAHand-Bold.ttf" id="3_lq676"]
+
+[sub_resource type="Theme" id="Theme_tuyoq"]
+default_base_scale = 0.4
+default_font = ExtResource("3_lq676")
+
+[node name="ActionLabel" type="Control" unique_id=908547153]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_0wgqq")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=626693827]
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 115.0
+offset_bottom = 45.0
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=2015440867]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+texture = ExtResource("2_4unfl")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=1025788216]
+texture_filter = 1
+layout_mode = 2
+theme = SubResource("Theme_tuyoq")
+theme_override_font_sizes/font_size = 32
+text = "Piss on floor"

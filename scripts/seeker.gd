@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var navAgent: NavigationAgent2D = $NavigationAgent2D
 @export var target: Node2D
+@export var my_sprite_texture : Texture2D
 
 @export var RUN_SPEED: float = 220
 

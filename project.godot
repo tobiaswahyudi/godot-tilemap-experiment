@@ -15,11 +15,20 @@ run/main_scene="res://scenes/LevelScene.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://KenneyDesert/icon.svg"
 
+[autoload]
+
+BetterTerrain="*uid://2dc0c3q7y0x6"
+
 [display]
 
 window/size/viewport_width=1280
-window/size/viewport_height=720
-window/stretch/mode="viewport"
+window/size/viewport_height=960
+window/size/resizable=false
+window/stretch/mode="canvas_items"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/better-terrain/plugin.cfg")
 
 [input]
 
@@ -62,6 +71,7 @@ ui_down={
 2d_navigation/layer_1="Pathing"
 2d_physics/layer_2="Walls"
 2d_physics/layer_3="Seekers"
+2d_physics/layer_4="Items"
 
 [physics]
 
@@ -73,3 +83,4 @@ textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+2d/stretch/aspect="expand"

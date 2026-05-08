@@ -1,0 +1,163 @@
+[gd_scene format=3 uid="uid://bajmc2oxa26uq"]
+
+[ext_resource type="Script" uid="uid://ccbvwd4e8bgsw" path="res://scripts/player.gd" id="1_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://bsr1cjfqeueb" path="res://KenneyDesert/PNG/Players/Tilemap/tilemap_packed.png" id="2_dqkch"]
+[ext_resource type="Script" uid="uid://bp5oylnm28jkl" path="res://scripts/spriteWalkAnimator.gd" id="3_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://dgcwu0nwueb73" path="res://scenes/ui/circularProgress.tscn" id="4_dqkch"]
+[ext_resource type="Script" uid="uid://cr45l1ppd47r6" path="res://scripts/playerUi.gd" id="4_fjrip"]
+[ext_resource type="PackedScene" uid="uid://cokqdflgcu07n" path="res://scenes/ui/action_label.tscn" id="6_tuyoq"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxhy7"]
+atlas = ExtResource("2_dqkch")
+region = Rect2(0, 0, 72, 24)
+
+[sub_resource type="Animation" id="Animation_sx1if"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_klrs3"]
+resource_name = "Walk_Left"
+length = 0.6
+loop_mode = 1
+step = 0.03125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.29999998, 0.45),
+"transitions": PackedFloat32Array(0, 0, 0, 1),
+"update": 1,
+"values": [1, 2, 1, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_2se4a"]
+resource_name = "Walk_Right"
+length = 0.6
+loop_mode = 1
+step = 0.03125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15, 0.29999998, 0.45),
+"transitions": PackedFloat32Array(0, 0, 0, 1),
+"update": 1,
+"values": [1, 2, 1, 0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rsi3h"]
+_data = {
+&"RESET": SubResource("Animation_sx1if"),
+&"Walk_Left": SubResource("Animation_klrs3"),
+&"Walk_Right": SubResource("Animation_2se4a")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rsi3h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dqkch"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1836394863 node_paths=PackedStringArray("proximityArea", "playerUi")]
+collision_mask = 3
+platform_on_leave = 2
+script = ExtResource("1_qhqgy")
+proximityArea = NodePath("InteractProximityArea2D")
+playerUi = NodePath("UI")
+SPEED = 200.0
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1628752893]
+position = Vector2(0, -2)
+texture = SubResource("AtlasTexture_hxhy7")
+hframes = 3
+script = ExtResource("3_qlg0r")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite" unique_id=689066680]
+libraries/ = SubResource("AnimationLibrary_rsi3h")
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=2087557568]
+shape = SubResource("CircleShape2D_rsi3h")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=771086314]
+zoom = Vector2(2, 2)
+
+[node name="InteractProximityArea2D" type="Area2D" parent="." unique_id=693807099]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractProximityArea2D" unique_id=699939608]
+scale = Vector2(3, 3)
+shape = SubResource("CircleShape2D_dqkch")
+
+[node name="UI" type="CenterContainer" parent="." unique_id=1134826830 node_paths=PackedStringArray("circularProgress")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -32.0
+offset_right = 24.0
+offset_bottom = -8.0
+grow_vertical = 0
+size_flags_horizontal = 0
+size_flags_stretch_ratio = 0.0
+script = ExtResource("4_fjrip")
+circularProgress = NodePath("CircularProgress")
+
+[node name="CircularProgress" parent="UI" unique_id=378749215 instance=ExtResource("4_dqkch")]
+texture_filter = 1
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+antialiased = true
+current = 88.0
+
+[node name="ActionLabel" parent="UI" unique_id=908547153 instance=ExtResource("6_tuyoq")]
+layout_mode = 2
